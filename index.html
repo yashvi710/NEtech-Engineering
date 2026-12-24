@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEtech Engineering | Solar Design & Engineering </title>
+<link rel="icon" type="image/jpeg" href="img/logo.jpeg">
+ 
+<style>
+:root {
+    --navy: #021a34;
+    --deep: #06172b;
+    --blue: #0065fd;
+    --light-blue: #b8dcff;
+    --white: #ffffff;
+    --background: #f5f9ff;
+    --border: #dceaff;
+    --muted: #52647b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo img {
+    width: 185px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--deep);
+    transition: color .3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-cta {
+    background: var(--blue);
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 30px;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--light-blue);
+    color: var(--navy);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 30px;
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .35s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0,101,253,.12);
+}
+
+.btn:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(2,26,52,.16);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-outline:hover {
+    background: var(--light-blue);
+    color: var(--navy);
+    border-color: var(--light-blue);
+}
+
+/* HERO */
+
+.hero {
+    padding: 110px 0;
+    background: linear-gradient(120deg, var(--white), var(--light-blue));
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--light-blue);
+    color: var(--navy);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 610px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* STATS */
+
+.stats {
+    padding: 35px 0;
+    background: var(--deep);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat h3 {
+    font-size: 30px;
+    color: var(--light-blue);
+}
+
+.stat p {
+    color: white;
+    font-size: 13px;
+}
+
+/* COMMON SECTIONS */
+
+.section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 48px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-visual {
+    min-height: 370px;
+    background: linear-gradient(145deg, var(--light-blue), #ffffff);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border: 1px solid var(--border);
+}
+
+.solar-illustration {
+    text-align: center;
+    color: var(--navy);
+}
+
+.solar-illustration .sun {
+    font-size: 80px;
+    color: var(--blue);
+}
+
+.solar-illustration h3 {
+    font-size: 27px;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.about-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.about-list li {
+    margin: 12px 0;
+    color: var(--deep);
+}
+
+.about-list li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* SERVICES */
+
+.services, .projects, .subscription {
+    background: var(--background);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+    transition: all .35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(2,26,52,.08);
+    border-color: var(--light-blue);
+}
+
+.service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--light-blue);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SCOPE */
+
+.scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.scope-item {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 15px;
+    color: var(--deep);
+    transition: .3s ease;
+}
+
+.scope-item:hover {
+    background: var(--light-blue);
+    transform: translateX(4px);
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 20px;
+    transition: .3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(2,26,52,.07);
+}
+
+.project-card span {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin: 12px 0 5px;
+}
+
+.project-capacity {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+/* PRICING */
+
+.pricing-section {
+    background: white;
+}
+
+.pricing-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 35px;
+}
+
+.price-tab {
+    padding: 13px 28px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    color: var(--navy);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .35s ease-in-out;
+}
+
+.price-tab:hover {
+    background: var(--light-blue);
+    transform: translateY(-2px);
+}
+
+.price-tab.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+    box-shadow: 0 5px 15px rgba(0,101,253,.16);
+}
+
+.price-panel {
+    max-width: 760px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(2,26,52,.04);
+}
+
+.price-panel[hidden] {
+    display: none;
+}
+
+.price-panel.show {
+    animation: panelFade .4s ease both;
+}
+
+.price-panel h3 {
+    text-align: center;
+    color: var(--navy);
+    margin-bottom: 24px;
+    font-size: 22px;
+}
+
+@keyframes panelFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.price-table th {
+    color: var(--navy);
+    background: var(--light-blue);
+}
+
+.price-table td:last-child,
+.price-table th:last-child {
+    text-align: right;
+}
+
+.price-table td:last-child {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* SUBSCRIPTION */
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.plan-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 25px;
+    text-align: center;
+    transition: .3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(2,26,52,.06);
+}
+
+.plan-card.featured {
+    background: var(--light-blue);
+    border-color: var(--blue);
+}
+
+.plan-card h3 {
+    font-size: 19px;
+}
+
+.plan-price {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 14px 0 20px;
+}
+
+.plan-card ul {
+    list-style: none;
+    color: var(--deep);
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.plan-card li {
+    margin: 10px 0;
+}
+
+.plan-card li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: 700;
+    margin-right: 9px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--navy);
+}
+
+.contact-box {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-box h2 {
+    color: white;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0;
+}
+
+.contact-box p {
+    color: var(--light-blue);
+    margin-bottom: 28px;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.contact-details a {
+    padding: 13px 19px;
+    background: white;
+    border: 1px solid var(--light-blue);
+    border-radius: 30px;
+    color: var(--navy);
+    transition: .3s ease;
+}
+
+.contact-details a:hover {
+    background: var(--light-blue);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--deep);
+    color: white;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-logo img {
+    width: 170px;
+    height: 60px;
+    object-fit: contain;
+    background: white;
+    border-radius: 5px;
+}
+
+footer p {
+    font-size: 13px;
+    color: var(--light-blue);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: 0 12px 20px rgba(2,26,52,.08);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .hero {
+        padding: 75px 0;
+    }
+
+    .stats-grid,
+    .services-grid,
+    .project-grid,
+    .plan-grid,
+    .scope-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-tab {
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+
+    .price-panel {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 12px 9px;
+        font-size: 13px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">
+            <img src="img/logo.jpeg" alt="NEtech Engineering">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact" class="nav-cta">Contact Us</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <span class="eyebrow">SOLAR DESIGN & ENGINEERING</span>
+            <h1>Engineering <span>Beyond</span> Boundaries.</h1>
+
+            <p>
+                Smart, reliable and efficient solar engineering solutions.
+                We help solar businesses bring projects to life with precise
+                designs, technical expertise and innovative solutions.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn">Explore Services</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat">
+            <h3>3D</h3>
+            <p>Solar Structure Design</p>
+        </div>
+        <div class="stat">
+            <h3>CEI</h3>
+            <p>Electrical Design Support</p>
+        </div>
+        <div class="stat">
+            <h3>IFP</h3>
+            <p>Application Support</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container about-grid">
+        <div class="about-visual">
+            <div class="solar-illustration">
+                <div class="sun">☀</div>
+                <h3>Powering Possibilities</h3>
+                <p>Smart Solar Engineering</p>
+            </div>
+        </div>
+
+        <div class="about-text">
+            <span class="eyebrow">ABOUT NEtech</span>
+            <h2>Precision in Every Design. Excellence in Every Project.</h2>
+
+            <p>
+                NEtech Engineering provides solar design and engineering
+                consultancy services for rooftop, commercial, industrial
+                and utility-scale solar projects.
+            </p>
+
+            <p>
+                We focus on practical engineering, accurate technical
+                documentation and customized design solutions that help
+                simplify project planning and execution.
+            </p>
+
+            <ul class="about-list">
+                <li>Customized solar engineering solutions</li>
+                <li>Detailed technical drawings and documentation</li>
+                <li>Efficient project planning and design support</li>
+                <li>Reliable engineering assistance</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <div class="container">
+        <div class="section-heading">
+            <span>WHAT WE DO</span>
+            <h2>Our Engineering Services</h2>
+            <p>Complete solar design support to help your projects move forward.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">☀️</div>
+                <h3>3D Solar Design</h3>
+                <p>Professional 3D visualization and solar panel placement for project planning.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3>CEI Layouts</h3>
+                <p>Electrical layouts and technical drawings for solar installations.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>BOM Preparation</h3>
+                <p>Detailed Bill of Materials to support project planning and estimation.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Shadow Analysis</h3>
+                <p>Shadow analysis and feasibility checking for better solar layouts.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Structure Design</h3>
+                <p>Structure visualization, placement and dimension planning.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>IFP Application Support</h3>
+                <p>Technical assistance and support for IFP application processes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCOPE -->
+<section class="section" id="scope">
+    <div class="container">
+        <div class="section-heading">
+            <span>OUR WORK PROCESS</span>
+            <h2>Our Scope of Work</h2>
+            <p>Engineering support across important stages of solar project design.</p>
+        </div>
+
+        <div class="scope-grid">
+            <div class="scope-item">✓ Solar panel placement and layout</div>
+            <div class="scope-item">✓ Shadow analysis and feasibility checking</div>
+            <div class="scope-item">✓ Structure visualization and placement</div>
+            <div class="scope-item">✓ 3D animation and project visualization</div>
+            <div class="scope-item">✓ Structure dimensions and detailing</div>
+            <div class="scope-item">✓ Detailed structure BOM</div>
+            <div class="scope-item">✓ Single Line Diagram (SLD)</div>
+            <div class="scope-item">✓ General Arrangement (GA) layout</div>
+            <div class="scope-item">✓ Earthing layout</div>
+            <div class="scope-item">✓ Equipment layout</div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects" id="projects">
+    <div class="container">
+        <div class="section-heading">
+            <span>OUR PORTFOLIO</span>
+            <h2>Selected Projects</h2>
+            <p>A glimpse of solar projects supported by our engineering work.</p>
+        </div>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <span>Solar Project</span>
+                <h3>Naturevolt Solar</h3>
+                <div class="project-capacity">126.69 kW</div>
+            </div>
+
+            <div class="project-card">
+                <span>Solar Project</span>
+                <h3>Rayshine Solar</h3>
+                <div class="project-capacity">71.82 kW</div>
+            </div>
+
+            <div class="project-card">
+                <span>Solar Project</span>
+                <h3>Sunshine Solar</h3>
+                <div class="project-capacity">49.815 kW</div>
+            </div>
+
+            <div class="project-card">
+                <span>Solar Project</span>
+                <h3>Rayshine Solar</h3>
+                <div class="project-capacity">17.01 kW</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+    <div class="container">
+        <div class="section-heading">
+            <span>TRANSPARENT PRICING</span>
+            <h2>Our Service Pricing</h2>
+            <p>Select a service below to explore its complete pricing details.</p>
+        </div>
+
+        <div class="pricing-tabs">
+            <button class="price-tab active" type="button"
+                    data-target="price3d" aria-pressed="true">
+                3D Design
+            </button>
+
+            <button class="price-tab" type="button"
+                    data-target="pricecei" aria-pressed="false">
+                CEI Design
+            </button>
+
+            <button class="price-tab" type="button"
+                    data-target="priceifp" aria-pressed="false">
+                IFP Support
+            </button>
+        </div>
+
+        <div class="price-panel show" id="price3d">
+            <h3>3D Design Pricing</h3>
+            <table class="price-table">
+                <thead>
+                    <tr><th>Project Capacity</th><th>Price</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1–9</td><td>₹500</td></tr>
+                    <tr><td>10–30</td><td>₹600</td></tr>
+                    <tr><td>31–40</td><td>₹700</td></tr>
+                    <tr><td>51–70</td><td>₹800</td></tr>
+                    <tr><td>71–100</td><td>₹900</td></tr>
+                    <tr><td>101–200</td><td>₹900</td></tr>
+                    <tr><td>200+</td><td>₹1,300</td></tr>
+                    <tr><td>500+</td><td>₹1,800</td></tr>
+                    <tr><td>900+</td><td>₹2,000</td></tr>
+                    <tr><td>1,000+</td><td>₹2,500</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="price-panel" id="pricecei" hidden>
+            <h3>CEI Design Without IFP</h3>
+            <table class="price-table">
+                <thead>
+                    <tr><th>Project Capacity</th><th>Price</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10–20</td><td>₹1,300</td></tr>
+                    <tr><td>21–30</td><td>₹1,600</td></tr>
+                    <tr><td>31–40</td><td>₹2,000</td></tr>
+                    <tr><td>41–50</td><td>₹2,300</td></tr>
+                    <tr><td>51–80</td><td>₹2,800</td></tr>
+                    <tr><td>81–100</td><td>₹3,800</td></tr>
+                    <tr><td>100+</td><td>₹3,800</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="price-panel" id="priceifp" hidden>
+            <h3>IFP Support Pricing</h3>
+            <table class="price-table">
+                <thead>
+                    <tr><th>Project Capacity</th><th>Price</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10–300</td><td>₹800</td></tr>
+                    <tr><td>301–500</td><td>₹1,300</td></tr>
+                    <tr><td>501–1,000</td><td>₹1,800</td></tr>
+                    <tr><td>1,000+</td><td>Depends on kW</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- SUBSCRIPTION -->
+<section class="section subscription" id="subscription">
+    <div class="container">
+        <div class="section-heading">
+            <span>SUBSCRIPTION PLANS</span>
+            <h2>Choose Your Plan</h2>
+            <p>Ongoing engineering support through flexible subscription plans.</p>
+        </div>
+
+        <div class="plan-grid">
+            <div class="plan-card">
+                <h3>1 Month</h3>
+                <div class="plan-price">₹25,000</div>
+                <ul>
+                    <li>Unlimited 3D designs</li>
+                    <li>CEI designs</li>
+                    <li>BOM chart</li>
+                    <li>Shadow analysis</li>
+                    <li>IFP application</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+
+            <div class="plan-card featured">
+                <h3>3 Months</h3>
+                <div class="plan-price">₹65,000</div>
+                <ul>
+                    <li>Unlimited 3D designs</li>
+                    <li>CEI designs</li>
+                    <li>BOM chart</li>
+                    <li>Shadow analysis</li>
+                    <li>IFP application</li>
+                </ul>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+
+            <div class="plan-card">
+                <h3>6 Months</h3>
+                <div class="plan-price">₹1,30,000</div>
+                <ul>
+                    <li>Unlimited 3D designs</li>
+                    <li>CEI designs</li>
+                    <li>BOM chart</li>
+                    <li>Shadow analysis</li>
+                    <li>IFP application</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+    <div class="container contact-box">
+        <span class="eyebrow">LET'S WORK TOGETHER</span>
+        <h2>Have a Solar Project in Mind?</h2>
+
+        <p>
+            Let's discuss your requirements and find the right
+            engineering solution for your project.
+        </p>
+
+        <div class="contact-details">
+            <a href="mailto:engineeringnetech@gmail.com">
+                ✉ engineeringnetech@gmail.com
+            </a>
+
+            <a href="tel:+919924476979">
+                ☎ +91 99244 76979
+            </a>
+        </div>
+
+        <a class="btn"
+           href="https://wa.me/919924476979"
+           target="_blank" rel="noopener">
+            Contact on WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container footer-content">
+        <a href="#home" class="footer-logo">
+            <img src="img/logo.jpeg" alt="NEtech Engineering Logo">
+        </a>
+
+        <p>Engineering Beyond Boundaries.</p>
+        <p>© 2026 NEtech Engineering. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+// PRICING BUTTONS
+const priceTabs = document.querySelectorAll('.price-tab');
+const pricePanels = document.querySelectorAll('.price-panel');
+
+priceTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        const targetId = tab.dataset.target;
+
+        priceTabs.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-pressed', 'false');
+        });
+
+        pricePanels.forEach(panel => {
+            panel.classList.remove('show');
+            panel.hidden = true;
+        });
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
+
+        const selectedPanel = document.getElementById(targetId);
+        selectedPanel.hidden = false;
+
+        void selectedPanel.offsetWidth;
+        selectedPanel.classList.add('show');
+    });
+});
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+</script>
+
+</body>
+</html>
